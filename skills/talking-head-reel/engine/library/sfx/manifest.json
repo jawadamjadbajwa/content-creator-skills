@@ -1,0 +1,163 @@
+{
+ "click-1": {
+  "file": "click-1.wav",
+  "role": "ui",
+  "tags": [
+   "ui",
+   "cursor"
+  ],
+  "duration": 0.25,
+  "peak_db": -1.0,
+  "source": "https://mixkit.co/free-sound-effects/click/ #900 Sci fi click",
+  "licence": "Mixkit Free SFX licence (commercial OK, no redistribution as-is)",
+  "licensed": true,
+  "mixkit_id": "900"
+ },
+ "ding-1": {
+  "file": "ding-1.wav",
+  "role": "ui",
+  "tags": [
+   "win",
+   "check"
+  ],
+  "duration": 0.885,
+  "peak_db": -1.0,
+  "source": "https://mixkit.co/free-sound-effects/notification/ #2870 Correct answer tone",
+  "licence": "Mixkit Free SFX licence (commercial OK, no redistribution as-is)",
+  "licensed": true,
+  "mixkit_id": "2870"
+ },
+ "pop-1": {
+  "file": "pop-1.wav",
+  "role": "ui",
+  "tags": [
+   "chip",
+   "emoji",
+   "list-item"
+  ],
+  "duration": 0.219,
+  "peak_db": -1.0,
+  "source": "https://mixkit.co/free-sound-effects/pop/ #2925 Soap bubble sound",
+  "licence": "Mixkit Free SFX licence (commercial OK, no redistribution as-is)",
+  "licensed": true,
+  "mixkit_id": "2925"
+ },
+ "pop-2": {
+  "file": "pop-2.wav",
+  "role": "ui",
+  "tags": [
+   "chip",
+   "emoji",
+   "list-item"
+  ],
+  "duration": 0.049,
+  "peak_db": -1.0,
+  "source": "https://mixkit.co/free-sound-effects/pop/ #2354 Message pop alert",
+  "licence": "Mixkit Free SFX licence (commercial OK, no redistribution as-is)",
+  "licensed": true,
+  "mixkit_id": "2354"
+ },
+ "pop-3": {
+  "file": "pop-3.wav",
+  "role": "ui",
+  "tags": [
+   "chip",
+   "emoji",
+   "list-item"
+  ],
+  "duration": 0.14,
+  "peak_db": -1.0,
+  "source": "https://mixkit.co/free-sound-effects/pop/ #2364 Hard pop click",
+  "licence": "Mixkit Free SFX licence (commercial OK, no redistribution as-is)",
+  "licensed": true,
+  "mixkit_id": "2364"
+ },
+ "tech-digital-whoosh": {
+  "file": "tech-digital-whoosh.wav",
+  "role": "whoosh",
+  "tags": [
+   "zoom",
+   "transition",
+   "tech"
+  ],
+  "duration": 1.2,
+  "peak_db": -1.0,
+  "source": "https://mixkit.co/free-sound-effects/whoosh/ #2596 Electric whoosh",
+  "licence": "Mixkit Free SFX licence (commercial OK, no redistribution as-is)",
+  "licensed": true,
+  "mixkit_id": "2596"
+ },
+ "tech-keyboard-burst": {
+  "file": "tech-keyboard-burst.wav",
+  "role": "ui",
+  "tags": [
+   "typing",
+   "prompt",
+   "code"
+  ],
+  "duration": 2.0,
+  "peak_db": -1.0,
+  "source": "https://mixkit.co/free-sound-effects/typing/ #1387 Fast keyboard typing",
+  "licence": "Mixkit Free SFX licence (commercial OK, no redistribution as-is)",
+  "licensed": true,
+  "mixkit_id": "1387"
+ },
+ "tech-notification-2": {
+  "file": "tech-notification-2.wav",
+  "role": "ui",
+  "tags": [
+   "notification",
+   "chip",
+   "alert"
+  ],
+  "duration": 0.405,
+  "peak_db": -1.0,
+  "source": "https://mixkit.co/free-sound-effects/technology/ #2519 High tech notification bleep",
+  "licence": "Mixkit Free SFX licence (commercial OK, no redistribution as-is)",
+  "licensed": true,
+  "mixkit_id": "2519"
+ },
+ "tech-ui-confirm": {
+  "file": "tech-ui-confirm.wav",
+  "role": "ui",
+  "tags": [
+   "check",
+   "win",
+   "done"
+  ],
+  "duration": 1.0,
+  "peak_db": -1.0,
+  "source": "https://mixkit.co/free-sound-effects/notification/ #2865 Success software tone",
+  "licence": "Mixkit Free SFX licence (commercial OK, no redistribution as-is)",
+  "licensed": true,
+  "mixkit_id": "2865"
+ },
+ "tick-1": {
+  "file": "tick-1.wav",
+  "role": "ui",
+  "tags": [
+   "typing"
+  ],
+  "duration": 0.2,
+  "peak_db": -1.0,
+  "source": "https://mixkit.co/free-sound-effects/typing/ #2531 Typing on a laptop keyboard",
+  "licence": "Mixkit Free SFX licence (commercial OK, no redistribution as-is)",
+  "licensed": true,
+  "mixkit_id": "2531"
+ },
+ "whoosh-1": {
+  "file": "whoosh-1.wav",
+  "role": "whoosh",
+  "tags": [
+   "zoom",
+   "transition",
+   "card-in"
+  ],
+  "duration": 0.9,
+  "peak_db": -1.0,
+  "source": "https://mixkit.co/free-sound-effects/whoosh/ #2350 Magic sparkle whoosh",
+  "licence": "Mixkit Free SFX licence (commercial OK, no redistribution as-is)",
+  "licensed": true,
+  "mixkit_id": "2350"
+ }
+}

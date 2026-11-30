@@ -12,3 +12,8 @@ Thumbs.db
 desktop.ini
 .vscode/
 .idea/
+
+# talking-head-reel: downloaded on each machine, never committed
+skills/talking-head-reel/engine/library/sfx/*.wav
+skills/talking-head-reel/engine/library/models/
+skills/talking-head-reel/engine/.venv-df/

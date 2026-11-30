@@ -8,7 +8,7 @@
 
 <p align="center"><b>Sponsored by <a href="https://clips.synofex.com/r/5cb59f4d">Syno Clips</a></b>: turn long videos into short clips and publish them to YouTube, Instagram, TikTok and Facebook. It powers the auto-publish skill.</p>
 
-Ten Claude skills that cover the full content workflow: **research → plan → write → design → produce video → publish → measure**. Each skill is a folder with instructions for Claude (`SKILL.md`), reference guides, and Python scripts that do the mechanical work (API calls, checks, rendering, exports).
+Eleven Claude skills that cover the full content workflow: **research → plan → write → design → produce video → publish → measure**. Each skill is a folder with instructions for Claude (`SKILL.md`), reference guides, and Python scripts that do the mechanical work (API calls, checks, rendering, exports).
 
 All skills share three principles:
 
@@ -34,6 +34,7 @@ All skills share three principles:
    - [4.8 social-media-calendar](#48-social-media-calendar)
    - [4.9 analytics](#49-analytics)
    - [4.10 auto-publish](#410-auto-publish)
+   - [4.11 talking-head-reel](#411-talking-head-reel)
 5. [Troubleshooting](#5-troubleshooting)
 6. [Language support](#6-language-support)
 7. [Sponsor](#7-sponsor)
@@ -46,7 +47,7 @@ All skills share three principles:
 Skills/
 ├── README.md                     ← this file
 ├── assets/                       ← images used in this README
-└── skills/                       ← the 10 skills
+└── skills/                       ← the 11 skills
     ├── analytics/
     ├── auto-publish/
     ├── brand-voice/
@@ -55,6 +56,7 @@ Skills/
     ├── short-form-video-scripts/
     ├── social-media-calendar/
     ├── social-media-content/
+    ├── talking-head-reel/          ← also has engine/ (its own video engine)
     ├── thumbnail-design/
     └── viral-content-research/
 ```
@@ -147,7 +149,7 @@ A typical cycle:
 
 1. **Research** what is outperforming (viral-content-research) and where the gap is (content-strategy).
 2. **Define the voice** once (brand-voice); every later text is checked against it.
-3. **Create**: short scripts, long videos, thumbnails and posts from the same angle and facts.
+3. **Create**: short scripts, long videos, thumbnails and posts from the same angle and facts; record the script on your phone and turn it into an edited reel (talking-head-reel).
 4. **Schedule** on a calendar the team can actually produce (social-media-calendar).
 5. **Publish** clips through Synoclips after you approve the exact list (auto-publish).
 6. **Measure** with real exports (analytics), then feed what worked back into the strategy.
@@ -740,6 +742,63 @@ publish_plan.py log plan.json --item N --status scheduled|posted|failed|cancelle
 
 Nothing is posted, scheduled, rescheduled, cancelled or retried without your explicit yes for those exact items; only content you have rights to; synthetic voices disclosed where the platform asks; no misleading hooks; failures reported as they are.
 
+### 4.11 talking-head-reel
+
+#### What It Does
+
+Edits a raw talking-head phone recording into a finished 30-45 second vertical reel with **phone-UI motion graphics**: every idea becomes a real phone moment that lands on the spoken word (a lock-screen notification, an unanswered call, an App Store card with your brand's real logo, a WhatsApp chat, feature switches flipping on, a comment box typing your CTA). It picks the strongest takes, drops repeated and abandoned lines, removes background noise, and writes captions in Roman Urdu (or the script you choose) that never cover your face. It is fully standalone: its own video engine ships inside the skill.
+
+#### When to Use
+
+Ask Claude things like: "Edit this video into a reel", "Reel bana do is video se", "Motion graphics daal do", "Best takes nikalo aur noise hatao", "Make a 40 second promo reel from my selfie video".
+
+#### What You Get
+
+An edit plan (takes kept and dropped, with times and reasons), snapshots of every scene, a 720p preview to watch on your phone, and after your OK the final 1080x1920 MP4 (Instagram H.264, about -14 LUFS).
+
+#### Requirements
+
+ffmpeg, Node 18+, Git Bash (on Windows), Python with `openai-whisper`, `opencv-python`, `numpy` and `pillow`. Python 3.11 and `uv` for noise removal (it sets itself up on first use, about 1 GB). Run `python skills/talking-head-reel/scripts/setup.py` once: it checks everything and downloads the 11 UI sounds. First runs also download Whisper's model (1.5 GB). Rendering a 45 s reel takes 5-15 minutes on a laptop CPU.
+
+#### Files
+
+| File | Purpose |
+|---|---|
+| `SKILL.md` | The pipeline, the take-choosing rules, the scene table and the checks. |
+| `scripts/setup.py` | Checks the tools and downloads the UI sounds (not shipped: Mixkit licence). |
+| `scripts/new_project.py` | Starts a reel project wired to the skill's own engine. |
+| `scripts/fix_words.py` | Rewrites the transcript in Roman Urdu and fixes names, keeping every word's timing. |
+| `scripts/cut_words.py` | Moves the fixed words onto the edited cut. |
+| `scripts/phone_scenes.py` | The phone moments (notifications, call, app card, chat, toggles, comment outro) and the house styling. |
+| `references/house-rules.md` | Every rule and the correction it came from. |
+| `references/example_botvee_reel.py` | A complete worked example (botvee.ai, Urdu, 43.9 s). |
+| `engine/` | Trimmed ghost-editor engine (MIT): prep, transcription, face tracking, noise removal, cutter, phone-UI builder, renderer, fonts. |
+| `CHANGES.md`, `CREDITS.md` | What was changed in the engine and why; licences and credits. |
+
+#### How It Works
+
+1. Prep the recording (1080x1920, 30 fps, voice level fixed) and look at it, including any text already burned into it.
+2. Transcribe with Whisper, then rewrite the words in Roman Urdu with the timings kept.
+3. Remove background noise (DeepFilterNet, capped so the voice stays natural).
+4. Choose the takes: hook, problem, product, 3-4 benefits, CTA; **you approve** the plan table.
+5. Cut frame-exact with lip sync checked; map the captions onto the cut; track the face.
+6. Plan one phone moment per idea, each on its word; key words become big cards on the collar.
+7. Build, then check snapshots: scenes visible, nothing on the face, text readable.
+8. **You approve** the 720p preview; then the final render.
+
+**House rules** (from real corrections): your brand's colour and logo, captions on the collar, no boxes over the head in a close-up, phone text scaled up for a reel, noise removal on, no music bed. Each scene stays on screen 2.5 s or less with your face back for at least 1.5 s in between, so you are on screen at least 65 % of the reel.
+
+#### Commands
+
+```text
+setup.py [--check] [--force]
+new_project.py <recording> <project> [--logo logo.png] [--accent "#hex"] [--title NAME]
+fix_words.py dump <words.whisper.json>
+fix_words.py apply <words.whisper.json> <roman.txt> <words.roman.json>
+cut_words.py <project> <words.roman.json>
+engine/scripts/finals.py preview|render <project> --out finals --code R01 --style "Clean OS" --title NAME
+```
+
 ---
 
 ## 5. Troubleshooting
@@ -763,6 +822,10 @@ Nothing is posted, scheduled, rescheduled, cancelled or retried without your exp
 | Upload link expired | auto-publish | Links last one hour; ask Claude for a new one (it checks your video list first so nothing is uploaded twice). |
 | "Nothing clip-worthy was found" for a finished Short | auto-publish | It was uploaded to be cut into clips. Ask Claude to upload it again with `purpose: "post"` so it goes to the Schedule page as it is. |
 | A post failed | auto-publish | Ask "why did my post fail?"; Claude reads the reason and asks before retrying. |
+| "python3: command not found" or a crash on `fcntl` | talking-head-reel | Use the skill's own `engine/` (it has the Windows fixes), not a separate ghost-editor install. |
+| Urdu text crashes a script (`charmap` / `UnicodeEncodeError`) | talking-head-reel | `setx PYTHONUTF8 1`, then open a new terminal. |
+| The build passes but no phone scene appears | talking-head-reel | A runtime error in the page: open `index.html` through a local server and read the console (e.g. `K.stack` ids must not start with `#`). |
+| Captions or text in Hindi script | talking-head-reel | Whisper writes Urdu in Devanagari; rewrite with `fix_words.py` (Roman Urdu). |
 
 ---
 
@@ -774,6 +837,7 @@ All documentation is in English. The skills also create and analyse content in *
 - **content-strategy** understands Roman Urdu and Hinglish search phrases when it looks for content gaps.
 - **short-form-video-scripts** flags weak greeting openers in English, Roman Urdu and Hindi.
 - **long-video-generation-using-free-clips** can narrate with Urdu voices (written in Urdu script) and produce right-to-left subtitles.
+- **talking-head-reel** edits Urdu recordings and captions them in Roman Urdu (Whisper's Hindi-script output is rewritten word by word, timings kept).
 
 ---
 

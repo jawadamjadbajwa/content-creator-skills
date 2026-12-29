@@ -37,7 +37,8 @@ All skills share three principles:
    - [4.11 talking-head-reel](#411-talking-head-reel)
 5. [Troubleshooting](#5-troubleshooting)
 6. [Language support](#6-language-support)
-7. [Sponsor](#7-sponsor)
+7. [Contributing](#7-contributing)
+8. [Sponsor](#8-sponsor)
 
 ---
 
@@ -46,6 +47,7 @@ All skills share three principles:
 ```text
 Skills/
 ├── README.md                     ← this file
+├── CONTRIBUTING.md               ← how to help
 ├── assets/                       ← images used in this README
 └── skills/                       ← the 11 skills
     ├── analytics/
@@ -839,7 +841,13 @@ All documentation is in English. The skills also create and analyse content in *
 
 ---
 
-## 7. Sponsor
+## 7. Contributing
+
+Fixes, ideas, new languages and new skills are welcome. [Open an issue](https://github.com/jawadamjadbajwa/content-creator-skills/issues) or send a pull request; [CONTRIBUTING.md](CONTRIBUTING.md) explains how.
+
+---
+
+## 8. Sponsor
 
 These skills are sponsored by **[Clipitor](https://clipitor.com/r/5cb59f4d)**: AI clipping for live streams and videos, with captions, framing and scores, and publishing to four platforms. The auto-publish skill uses it to turn your finished videos into Shorts, Reels and TikToks.
 

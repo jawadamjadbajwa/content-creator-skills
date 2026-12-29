@@ -1,4 +1,4 @@
-# Synoclips connector: tools and limits
+# Clipitor connector: tools and limits
 
 Facts below come from the connector's own tool descriptions (read 2026-11-24; `get_video_upload_link` added 2026-11-25; its `purpose` option added and tested 2026-11-26). Check again if a call behaves differently: tools change.
 

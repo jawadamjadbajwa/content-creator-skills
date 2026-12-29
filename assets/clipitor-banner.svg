@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="260" viewBox="0 0 1200 260" role="img" aria-labelledby="t d">
-  <title id="t">Sponsored by Syno Clips</title>
-  <desc id="d">Syno Clips turns live streams and videos into viral clips, with captions, framing and scores by AI, and publishes to four platforms.</desc>
+  <title id="t">Sponsored by Clipitor</title>
+  <desc id="d">Clipitor turns live streams and videos into viral clips, with captions, framing and scores by AI, and publishes to four platforms.</desc>
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#0B1B4D"/>
@@ -30,7 +30,7 @@
 
   <g font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" fill="#FFFFFF">
     <text x="182" y="76" font-size="20" font-weight="600" letter-spacing="3" fill-opacity="0.75">SPONSORED BY</text>
-    <text x="180" y="132" font-size="54" font-weight="800">Syno Clips</text>
+    <text x="180" y="132" font-size="54" font-weight="800">Clipitor</text>
     <text x="182" y="174" font-size="22" fill-opacity="0.92">Turn live streams and videos into viral clips</text>
     <text x="182" y="206" font-size="18" fill-opacity="0.75">Captions, framing and scores by AI  •  Publish to four platforms</text>
   </g>
@@ -38,7 +38,7 @@
   <!-- call to action -->
   <g transform="translate(908 98)">
     <rect width="236" height="64" rx="32" fill="url(#btn)"/>
-    <text x="118" y="41" text-anchor="middle" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="22" font-weight="700" fill="#1A3FB8">Try Syno Clips →</text>
+    <text x="118" y="41" text-anchor="middle" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="22" font-weight="700" fill="#1A3FB8">Try Clipitor →</text>
   </g>
-  <text x="1026" y="196" text-anchor="middle" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="16" fill="#FFFFFF" fill-opacity="0.8">clips.synofex.com</text>
+  <text x="1026" y="196" text-anchor="middle" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="16" fill="#FFFFFF" fill-opacity="0.8">clipitor.com</text>
 </svg>

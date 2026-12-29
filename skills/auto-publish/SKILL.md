@@ -1,9 +1,9 @@
 ---
 name: auto-publish
-description: Publish finished videos as short clips through Synoclips (clips.synofex.com) to connected YouTube, Instagram, TikTok and Facebook accounts. Takes a video file from this computer (mp4, mov, mkv or webm, for example the long video made with long-video-generation-using-free-clips) or a YouTube, Twitch or Kick link, makes vertical clips, reviews them against the brand rules, builds a checked posting plan from the content calendar, and after the user approves the exact list, schedules or posts each clip and logs the result. Use this skill whenever the user wants to publish, post, schedule or auto-post a video or its clips, mentions Synoclips or clips.synofex.com, asks to "publish my video", "schedule my clips", "post the shorts", "auto publish", or asks what is scheduled or why a post failed.
+description: Publish finished videos as short clips through Clipitor (clipitor.com) to connected YouTube, Instagram, TikTok and Facebook accounts. Takes a video file from this computer (mp4, mov, mkv or webm, for example the long video made with long-video-generation-using-free-clips) or a YouTube, Twitch or Kick link, makes vertical clips, reviews them against the brand rules, builds a checked posting plan from the content calendar, and after the user approves the exact list, schedules or posts each clip and logs the result. Use this skill whenever the user wants to publish, post, schedule or auto-post a video or its clips, mentions Clipitor (formerly Synoclips) or clipitor.com, asks to "publish my video", "schedule my clips", "post the shorts", "auto publish", or asks what is scheduled or why a post failed.
 ---
 
-# Auto-publish (Synoclips)
+# Auto-publish (Clipitor)
 
 Takes a finished video to published short clips with as little manual work as possible, while the user keeps the final say. "Auto" means Claude prepares everything (clips, titles, hashtags, times, checks); posting happens only after the user approves the exact list of posts.
 
@@ -16,13 +16,13 @@ Takes a finished video to published short clips with as little manual work as po
 
   A YouTube, Twitch or Kick video goes in through `create_clips_from_link`, which always makes clips.
 - **Pick the purpose before uploading.** Use `"post"` when the file is already the video to publish (vertical, final edit, its own captions and music). Clip mode on a short finished video can come back with "nothing clip-worthy was found" and no clips, and it can burn its own captions over the design. Use `"clips"` when the file is a long video to cut into shorts.
-- **Uploading sends the user's file to their Synoclips account.** Before running the upload script, say which file (name and size), which purpose, and for `"clips"` which clip settings, and wait for a yes. Read the script the tool returns before running it; run only that script, with only that file. If the user asks only to upload, stop after the upload: do not retitle, add hashtags or schedule.
+- **Uploading sends the user's file to their Clipitor account.** Before running the upload script, say which file (name and size), which purpose, and for `"clips"` which clip settings, and wait for a yes. Read the script the tool returns before running it; run only that script, with only that file. If the user asks only to upload, stop after the upload: do not retitle, add hashtags or schedule.
 - **Gate for videos from long-video-generation-using-free-clips:** do not clip or post one until its `project.json` has `review.human_checked: true` (facts, licences and the full watch-through done).
-- Creating clips and some edits use the user's Synoclips credits. Say so before starting and report the credits left.
+- Creating clips and some edits use the user's Clipitor credits. Say so before starting and report the credits left.
 
 ## Tools
 
-The Synoclips connector provides the tools (names end in the part after the last `__`). The main ones:
+The Clipitor MCP connector (`https://clipitor.com/mcp`; it may still be listed as Synoclips where it was added earlier) provides the tools (names end in the part after the last `__`). The main ones:
 
 | Step | Tool |
 |---|---|
@@ -32,7 +32,7 @@ The Synoclips connector provides the tools (names end in the part after the last
 | Publish | `schedule_clip`, `publish_clip_now` (approval first) |
 | Follow up | `list_scheduled_posts`, `list_posts`, `change_post_time`, `cancel_scheduled_post`, `retry_post`, `get_analytics` |
 
-If the tools are not available, say the Synoclips connector is not connected, and give the manual path (clips.synofex.com, then the same steps by hand). Full details and limits: `references/synoclips-tools.md`.
+If the tools are not available, say the Clipitor connector is not connected, and give the manual path (clipitor.com, then the same steps by hand). Full details and limits: `references/clipitor-tools.md`.
 
 ## Workflow
 
@@ -40,7 +40,7 @@ If the tools are not available, say the Synoclips connector is not connected, an
 2. **Source video.** For a video from the long-video skill, first confirm `review.human_checked` is true and its licences are `ok`. Then:
    - **Local file to cut into clips** (`out/video.mp4` or any long mp4, mov, mkv, webm): call `get_video_upload_link` with `purpose: "clips"` and the clip settings from step 3. It returns a private link that works for one hour and, for Claude Code, a script that uploads a file from this computer. Ask before uploading (file name, size, purpose, settings), read the script, then run it with that file. If the script cannot run (no network, a blocked command), give the user the link to open and drop the file on the page. Then find the new video with `list_videos` (newest first) and follow it with `get_video_status`.
    - **Finished video to post as it is** (a Short, Reel or TikTok that is already edited): call `get_video_upload_link` with only `purpose: "post"`. Clip settings do not apply. Ask before uploading (file name, size, purpose), read the script, then run it with that file; the script ends with "uploaded, ready to post". The result is a `list_videos` entry with `kind: "post"` and stage "Ready to schedule", holding one clip `v1` (kind `upload`) that covers the whole file. Its title is the file name, and its hook, description and hashtags are empty. Skip steps 3 and 4's clip review: set the title, description and hashtags with `rename_or_retitle_clip` and `set_clip_hashtags` (only when the user asked for them), then go to step 5 with that `video_id` and `clip_id: "v1"`.
-   - If `get_video_upload_link` does not list `purpose`, the session loaded an older copy of the tool: reconnect Synoclips (`/mcp` → Reconnect) or start a new session. The server may still accept `purpose`, but say that you are relying on it before calling.
+   - If `get_video_upload_link` does not list `purpose`, the session loaded an older copy of the tool: reconnect Clipitor (`/mcp` → Reconnect) or start a new session. The server may still accept `purpose`, but say that you are relying on it before calling.
    - **Link** (YouTube, Twitch or Kick): call `create_clips_from_link` with the link and the settings from step 3.
    Never claim a file was uploaded until `list_videos` shows it.
 3. **Clip settings.** Choose settings that fit the source (the same inputs for both tools):
@@ -85,10 +85,10 @@ If the tools are not available, say the Synoclips connector is not connected, an
 - **Clip creation failed:** read `get_video_status`; common causes are private videos, region locks or very long live recordings.
 - **Upload link expired** (after one hour) or the upload stopped: call `get_video_upload_link` again for a new link; check `list_videos` first so the same file is not uploaded twice.
 - **"Done, but nothing clip-worthy was found"** on a short finished video: it went in with `purpose: "clips"`. Check `list_videos` for an existing `kind: "post"` entry of the same file first. If there is none, ask, then upload it again with `purpose: "post"`.
-- **`get_video_upload_link` is missing:** the session connected before the tool existed; reconnect Synoclips (`/mcp` → Reconnect) or start a new session. Until then, use a YouTube link.
+- **`get_video_upload_link` is missing:** the session connected before the tool existed; reconnect Clipitor (`/mcp` → Reconnect) or start a new session. Until then, use a YouTube link.
 - **Post failed:** `list_posts` with `status: "failed"` gives the reason (for example a missing platform permission); fix, then ask before `retry_post`.
 
 ## Files
 
 - `scripts/publish_plan.py`: `build` (plan from clips and calendar), `check` (re-check an edited plan), `log` (record each result in `publish_log.csv`). It never posts.
-- `references/synoclips-tools.md`: every connector tool, its inputs, limits and when it needs approval.
+- `references/clipitor-tools.md`: every connector tool, its inputs, limits and when it needs approval.

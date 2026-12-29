@@ -1,12 +1,12 @@
 # Content Creator Skills for Claude
 
 <p align="center">
-  <a href="https://clips.synofex.com/r/5cb59f4d">
-    <img src="assets/synoclips-banner.svg" alt="Sponsored by Syno Clips: turn live streams and videos into viral clips" width="100%">
+  <a href="https://clipitor.com/r/5cb59f4d">
+    <img src="assets/clipitor-banner.svg" alt="Sponsored by Clipitor: turn live streams and videos into viral clips" width="100%">
   </a>
 </p>
 
-<p align="center"><b>Sponsored by <a href="https://clips.synofex.com/r/5cb59f4d">Syno Clips</a></b>: turn long videos into short clips and publish them to YouTube, Instagram, TikTok and Facebook. It powers the auto-publish skill.</p>
+<p align="center"><b>Sponsored by <a href="https://clipitor.com/r/5cb59f4d">Clipitor</a></b>: turn long videos into short clips and publish them to YouTube, Instagram, TikTok and Facebook. It powers the auto-publish skill.</p>
 
 Eleven Claude skills that cover the full content workflow: **research → plan → write → design → produce video → publish → measure**. Each skill is a folder with instructions for Claude (`SKILL.md`), reference guides, and Python scripts that do the mechanical work (API calls, checks, rendering, exports).
 
@@ -114,7 +114,7 @@ setx YOUTUBE_API_KEY "your-key"
 | `ELEVENLABS_API_KEY` | paid, optional | long-video voiceover | elevenlabs.io |
 | `REMOVEBG_API_KEY` | paid, optional | thumbnail cutouts | remove.bg |
 | `OPENAI_API_KEY`, `THUMB_IMAGE_MODEL` | paid, optional | AI thumbnail backgrounds | platform.openai.com |
-| Synoclips connector | your Synoclips plan | auto-publish | Create a [Syno Clips account](https://clips.synofex.com/r/5cb59f4d), then add the Synoclips connector in the Claude app; connect YouTube, Instagram, TikTok and Facebook accounts on the Synoclips website (Settings → Integrations). No key is stored on this computer. |
+| Clipitor connector | your Clipitor plan | auto-publish | Create a [Clipitor account](https://clipitor.com/r/5cb59f4d), then add the Clipitor MCP connector (`https://clipitor.com/mcp`) in the Claude app; connect YouTube, Instagram, TikTok and Facebook accounts on the Clipitor website (Settings → Integrations). No key is stored on this computer. |
 
 Without keys the skills still work: research falls back to web search (labelled "unverified") and video uses your own footage.
 
@@ -142,7 +142,7 @@ brand-voice ────────────┘          │                
         ├────────► short-form-video-scripts ─┐                               auto-publish ──► analytics
         ├────────► long-video-generation ────┼─► thumbnail-design                  ▲
         └────────► social-media-content ─────┘                                     │
-                   (human review, then upload and publish via Synoclips) ──────────┘
+                   (human review, then upload and publish via Clipitor) ──────────┘
 ```
 
 A typical cycle:
@@ -151,7 +151,7 @@ A typical cycle:
 2. **Define the voice** once (brand-voice); every later text is checked against it.
 3. **Create**: short scripts, long videos, thumbnails and posts from the same angle and facts; record the script on your phone and turn it into an edited reel (talking-head-reel).
 4. **Schedule** on a calendar the team can actually produce (social-media-calendar).
-5. **Publish** clips through Synoclips after you approve the exact list (auto-publish).
+5. **Publish** clips through Clipitor after you approve the exact list (auto-publish).
 6. **Measure** with real exports (analytics), then feed what worked back into the strategy.
 
 ---
@@ -682,7 +682,7 @@ Start from the goal and its few KPIs; under about 5 posts per group differences 
 
 #### What It Does
 
-Publish finished videos as short clips through **[Syno Clips](https://clips.synofex.com/r/5cb59f4d)** to your connected YouTube, Instagram, TikTok and Facebook accounts. Claude prepares everything automatically (clips, titles, hashtags, times, checks); posting happens only after you approve the exact list.
+Publish finished videos as short clips through **[Clipitor](https://clipitor.com/r/5cb59f4d)** to your connected YouTube, Instagram, TikTok and Facebook accounts. Claude prepares everything automatically (clips, titles, hashtags, times, checks); posting happens only after you approve the exact list.
 
 #### When to Use
 
@@ -690,13 +690,13 @@ Ask Claude things like: "Publish my video", "Make shorts from this YouTube link 
 
 #### What You Get
 
-Clips made in Synoclips, a checked posting plan (`plan.md` / `plan.json`), scheduled or published posts after your yes, a `publish_log.csv` of every result, and follow-up on failures and views.
+Clips made in Clipitor, a checked posting plan (`plan.md` / `plan.json`), scheduled or published posts after your yes, a `publish_log.csv` of every result, and follow-up on failures and views.
 
 #### Requirements
 
-The Synoclips connector in the Claude app, a Synoclips plan with auto-posting and scheduling (ask "show my Synoclips credits and plan"), and accounts connected on the Synoclips website. Python for `publish_plan.py`.
+The Clipitor connector in the Claude app, a Clipitor plan with auto-posting and scheduling (ask "show my Clipitor credits and plan"), and accounts connected on the Clipitor website. Python for `publish_plan.py`.
 
-No account yet? [Sign up for Syno Clips](https://clips.synofex.com/r/5cb59f4d).
+No account yet? [Sign up for Clipitor](https://clipitor.com/r/5cb59f4d).
 
 #### Files
 
@@ -704,7 +704,7 @@ No account yet? [Sign up for Syno Clips](https://clips.synofex.com/r/5cb59f4d).
 |---|---|
 | `SKILL.md` | Workflow, approval rules and failure handling. |
 | `scripts/publish_plan.py` | `build` a posting plan from chosen clips and calendar slots, `check` an edited plan, `log` each result. Never posts. |
-| `references/synoclips-tools.md` | Every connector tool, its inputs, limits and which ones need approval. |
+| `references/clipitor-tools.md` | Every connector tool, its inputs, limits and which ones need approval. |
 
 #### How It Works
 
@@ -719,14 +719,12 @@ No account yet? [Sign up for Syno Clips](https://clips.synofex.com/r/5cb59f4d).
 
 **Ways in:** a **video file from this computer** (mp4, mov, mkv, webm) through `get_video_upload_link`, or a **YouTube, Twitch or Kick link** through `create_clips_from_link`. A file can go in two ways:
 
-- `purpose: "clips"` (default): Synoclips cuts it into clips, for a long video.
+- `purpose: "clips"` (default): Clipitor cuts it into clips, for a long video.
 - `purpose: "post"`: the finished video goes unchanged to the Schedule page, for a Short or Reel that is already edited. Nothing is cut and no captions are added.
 
 For a file, Claude asks first (file name, size, purpose, settings), then runs the upload script the tool returns, or gives you a private upload page (valid one hour) to drop the file on. For a video made with long-video-generation, finish the human review (`review.human_checked: true`) first.
 
 **Plan checks:** past times, more than 120 days ahead, blackout dates, the same clip twice, missing accounts, title over 100 / hook over 60 / description over 2,000 characters, more than 30 hashtags, banned brand words, empty titles, posts on one account less than 4 hours apart, and scores under your minimum.
-
-**Related:** for continuously watching a channel and clipping every new upload, the separate `synoclips-autopilot` plugin covers that workflow.
 
 #### Commands
 
@@ -816,9 +814,9 @@ engine/scripts/finals.py preview|render <project> --out finals --code R01 --styl
 | "mostly off the canvas" | thumbnail | Image-layer `x`/`y` are margins; set them near 0. |
 | Dates look wrong | analytics | Pass `--date-format "%d/%m/%Y %H:%M"` (day first) or `"%m/%d/%Y %H:%M"` (month first). |
 | Network blocked | any script | Run the printed command on your own machine; scripts also read exported files. |
-| "Synoclips connector is not connected" | auto-publish | Add the Synoclips connector in the Claude app and sign in. |
-| A platform is missing | auto-publish | Connect the account on clips.synofex.com → Settings → Integrations. |
-| Claude cannot upload a local video file | auto-publish | Reconnect the Synoclips connector in the Claude app so it loads its latest tools (or start a new chat). Meanwhile, use a YouTube link. |
+| "Clipitor connector is not connected" | auto-publish | Add the Clipitor MCP connector (`https://clipitor.com/mcp`) in the Claude app and sign in. |
+| A platform is missing | auto-publish | Connect the account on clipitor.com → Settings → Integrations. |
+| Claude cannot upload a local video file | auto-publish | Reconnect the Clipitor connector in the Claude app so it loads its latest tools (or start a new chat). Meanwhile, use a YouTube link. |
 | Upload link expired | auto-publish | Links last one hour; ask Claude for a new one (it checks your video list first so nothing is uploaded twice). |
 | "Nothing clip-worthy was found" for a finished Short | auto-publish | It was uploaded to be cut into clips. Ask Claude to upload it again with `purpose: "post"` so it goes to the Schedule page as it is. |
 | A post failed | auto-publish | Ask "why did my post fail?"; Claude reads the reason and asks before retrying. |
@@ -843,6 +841,6 @@ All documentation is in English. The skills also create and analyse content in *
 
 ## 7. Sponsor
 
-These skills are sponsored by **[Syno Clips](https://clips.synofex.com/r/5cb59f4d)**: AI clipping for live streams and videos, with captions, framing and scores, and publishing to four platforms. The auto-publish skill uses it to turn your finished videos into Shorts, Reels and TikToks.
+These skills are sponsored by **[Clipitor](https://clipitor.com/r/5cb59f4d)**: AI clipping for live streams and videos, with captions, framing and scores, and publishing to four platforms. The auto-publish skill uses it to turn your finished videos into Shorts, Reels and TikToks.
 
-<p align="center"><a href="https://clips.synofex.com/r/5cb59f4d"><b>Try Syno Clips →</b></a></p>
+<p align="center"><a href="https://clipitor.com/r/5cb59f4d"><b>Try Clipitor →</b></a></p>

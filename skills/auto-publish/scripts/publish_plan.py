@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Build, check and log a publishing plan for Synoclips (clips.synofex.com). Standard library only; Python 3.9+.
+"""Build, check and log a publishing plan for Clipitor (clipitor.com). Standard library only; Python 3.9+.
 
 This script never posts anything. It turns finished clips plus posting slots into a plan that a person approves;
-Claude then calls the Synoclips connector (schedule_clip / publish_clip_now) for each approved item.
+Claude then calls the Clipitor connector (schedule_clip / publish_clip_now) for each approved item.
 
 Commands
   build  --clips CLIPS.json --accounts ID[,ID] (--calendar calendar.csv | --start YYYY-MM-DD --times 09:00,18:00)
@@ -15,7 +15,7 @@ Commands
 CLIPS.json: the clips you chose, saved from the connector's list_clips / get_clip output. Either a list or
 {"clips": [...]}; each clip needs video_id and clip_id; title, hook, description, hashtags, score are used if present.
 
-Limits used (from the Synoclips connector): title 100 characters, hook 60, description 2,000, hashtags 30,
+Limits used (from the Clipitor connector): title 100 characters, hook 60, description 2,000, hashtags 30,
 schedule up to 120 days ahead. Platform limits (for example a 100-character YouTube title) still apply on posting.
 """
 import argparse
@@ -124,7 +124,7 @@ def check_plan(plan, rules=None, min_gap_hours=4, now=None):
         if when <= now:
             add("FAIL", "Time is in the past.")
         if when > now + dt.timedelta(days=MAX_DAYS_AHEAD):
-            add("FAIL", f"More than {MAX_DAYS_AHEAD} days ahead (Synoclips limit).")
+            add("FAIL", f"More than {MAX_DAYS_AHEAD} days ahead (Clipitor limit).")
         if when.date().isoformat() in blackout:
             add("FAIL", f"{when.date()} is a blackout date.")
         for field in ("title", "hook", "description"):
@@ -162,7 +162,7 @@ def write_outputs(plan, issues, base):
     base.with_suffix(".json").write_text(json.dumps(plan, ensure_ascii=False, indent=2), encoding="utf-8")
     L = [f"# Publishing plan ({len(plan['items'])} posts)", "",
          "Nothing has been posted. Approve this list (or edit plan.json and run `check`), then each item is "
-         "scheduled with the Synoclips connector.", "",
+         "scheduled with the Clipitor connector.", "",
          "| # | When | Accounts | Clip | Title | Hook | Score | Checks |", "|---|---|---|---|---|---|---|---|"]
     by_item = {}
     for i in issues:
